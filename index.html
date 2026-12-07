@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divine Grace School | Staff Work Attendance | Donemmynaija Software Development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="Donemmynaija_attendance.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="Donemmynaija_body">
+
+  <!-- TOP BAR -->
+  <header class="Donemmynaija_topbar">
+    <div class="Donemmynaija_topbar_inner">
+      <div class="Donemmynaija_brand">
+        <div class="Donemmynaija_logo" aria-hidden="true">DGS</div>
+        <div>
+          <h1 class="Donemmynaija_title">Divine Grace School — Staff Attendance</h1>
+          <p class="Donemmynaija_subtitle">1 Adoga Street, Awoyaya Bus Stop, Lekki, Lagos, Nigeria &bull; All Teachers &amp; Workers</p>
+        </div>
+      </div>
+
+      <div class="Donemmynaija_topbar_right">
+        <div class="Donemmynaija_dev_badge">
+          <span class="Donemmynaija_dot"></span>
+          Developed by Donemmynaija Software Development
+        </div>
+        <div id="Donemmynaija_liveClockPill" class="Donemmynaija_clock_pill">--:--:-- WAT</div>
+        <button id="Donemmynaija_logoutBtn" class="Donemmynaija_btn Donemmynaija_btn_outline" type="button" hidden>
+          Log Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="Donemmynaija_container">
+
+    <!-- AUTHENTICATION SECTION (SIGN UP & LOGIN) -->
+    <section id="Donemmynaija_authSection" class="Donemmynaija_auth_card" aria-label="Staff Sign Up and Login">
+      <div class="Donemmynaija_auth_header">
+        <div>
+          <h2 class="Donemmynaija_auth_title">Staff Work Portal</h2>
+          <p class="Donemmynaija_auth_desc">Sign up or log in with your Full Name, Phone Number, Email, and Password to record attendance at 1 Adoga Street, Awoyaya Bus Stop, Lekki, Lagos.</p>
+        </div>
+        <div class="Donemmynaija_tab_group" role="tablist">
+          <button id="Donemmynaija_tabLogin" class="Donemmynaija_tab Donemmynaija_tab_active" type="button" role="tab">Login</button>
+          <button id="Donemmynaija_tabSignup" class="Donemmynaija_tab" type="button" role="tab">Sign Up</button>
+        </div>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="Donemmynaija_loginForm" class="Donemmynaija_form_grid">
+        <div class="Donemmynaija_field">
+          <label class="Donemmynaija_label" for="Donemmynaija_loginIdentifier">Phone Number or Email</label>
+          <input id="Donemmynaija_loginIdentifier" class="Donemmynaija_input" type="text" required placeholder="Enter registered phone number or email" />
+        </div>
+
+        <div class="Donemmynaija_field">
+          <label class="Donemmynaija_label" for="Donemmynaija_loginPassword">Password</label>
+          <input id="Donemmynaija_loginPassword" class="Donemmynaija_input" type="password" required placeholder="Enter password" />
+        </div>
+
+        <div class="Donemmynaija_form_actions Donemmynaija_full">
+          <button class="Donemmynaija_btn Donemmynaija_btn_primary" type="submit">Login</button>
+        </div>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form id="Donemmynaija_signupForm" class="Donemmynaija_form_grid" hidden>
+        <div class="Donemmynaija_field">
+          <label class="Donemmynaija_label" for="Donemmynaija_signupName">Full Name</label>
+          <input id="Donemmynaija_signupName" class="Donemmynaija_input" type="text" required placeholder="Enter full name" />
+        </div>
+
+        <div class="Donemmynaija_field">
+          <label class="Donemmynaija_label" for="Donemmynaija_signupPhone">Phone Number</label>
+          <input id="Donemmynaija_signupPhone" class="Donemmynaija_input" type="tel" required placeholder="Enter active phone number" />
+        </div>
+
+        <div class="Donemmynaija_field">
+          <label class="Donemmynaija_label" for="Donemmynaija_signupEmail">Email Address</label>
+          <input id="Donemmynaija_signupEmail" class="Donemmynaija_input" type="email" required placeholder="Enter email address" />
+        </div>
+
+        <div class="Donemmynaija_field">
+          <label class="Donemmynaija_label" for="Donemmynaija_signupRole">Staff Role</label>
+          <select id="Donemmynaija_signupRole" class="Donemmynaija_select" required>
+            <option value="Early Years Teacher">Early Years Teacher</option>
+            <option value="Primary Teacher">Primary Teacher</option>
+            <option value="Secondary Teacher">Secondary Teacher</option>
+            <option value="Admin & Bursary">Admin &amp; Bursary</option>
+            <option value="Security & Facility">Security &amp; Facility</option>
+            <option value="Support & Kitchen">Support &amp; Kitchen</option>
+          </select>
+        </div>
+
+        <div class="Donemmynaija_field">
+          <label class="Donemmynaija_label" for="Donemmynaija_signupPassword">Password</label>
+          <input id="Donemmynaija_signupPassword" class="Donemmynaija_input" type="password" minlength="6" required placeholder="Create password (min. 6 characters)" />
+        </div>
+
+        <div class="Donemmynaija_field">
+          <label class="Donemmynaija_label" for="Donemmynaija_signupConfirm">Confirm Password</label>
+          <input id="Donemmynaija_signupConfirm" class="Donemmynaija_input" type="password" minlength="6" required placeholder="Confirm password" />
+        </div>
+
+        <div class="Donemmynaija_form_actions Donemmynaija_full">
+          <button class="Donemmynaija_btn Donemmynaija_btn_primary" type="submit">Register Staff Account</button>
+        </div>
+      </form>
+
+      <div id="Donemmynaija_authFeedback" class="Donemmynaija_alert" hidden></div>
+    </section>
+
+    <!-- WORKSPACE (ACTIVE STAFF CONTROLS, GEOFENCE MAP & REGISTER) -->
+    <section id="Donemmynaija_workspaceSection" class="Donemmynaija_workspace" hidden>
+
+      <!-- ACTIVE STAFF BANNER + TIME IN / TIME OUT STATION -->
+      <div class="Donemmynaija_station_grid">
+        <article class="Donemmynaija_card">
+          <div class="Donemmynaija_card_head">
+            <div>
+              <span class="Donemmynaija_kicker">Active Staff Account</span>
+              <h2 id="Donemmynaija_activeStaffName" class="Donemmynaija_card_title">Staff Name</h2>
+              <p id="Donemmynaija_activeStaffMeta" class="Donemmynaija_card_meta">Role &bull; Phone &bull; Email</p>
+            </div>
+            <span id="Donemmynaija_shiftStatusBadge" class="Donemmynaija_badge Donemmynaija_badge_neutral">Pending</span>
+          </div>
+
+          <div class="Donemmynaija_rules_box">
+            <strong>Work Attendance Schedule:</strong>
+            <ul>
+              <li><strong>Time In:</strong> 6:00 AM – 7:30 AM (On Time up to 7:00 AM; Grace Window 7:01 AM – 7:30 AM).</li>
+              <li><strong>After 7:30 AM:</strong> Counted as <strong>Absent</strong> (did not come to work) and locked from timing in again for the day.</li>
+              <li><strong>Time Out:</strong> From 3:00 PM onward.</li>
+              <li><strong>Compound Geofence:</strong> 1 Adoga Street, Awoyaya Bus Stop, Lekki, Lagos, Nigeria.</li>
+            </ul>
+          </div>
+
+          <div class="Donemmynaija_punch_buttons">
+            <button id="Donemmynaija_timeInBtn" class="Donemmynaija_btn Donemmynaija_btn_success" type="button">
+              Time In
+            </button>
+            <button id="Donemmynaija_timeOutBtn" class="Donemmynaija_btn Donemmynaija_btn_primary" type="button">
+              Time Out (3:00 PM+)
+            </button>
+            <button id="Donemmynaija_openExcuseBtn" class="Donemmynaija_btn Donemmynaija_btn_secondary" type="button">
+              Log Leave / Excuse
+            </button>
+          </div>
+
+          <div id="Donemmynaija_punchFeedback" class="Donemmynaija_alert" hidden></div>
+        </article>
+
+        <!-- COMPOUND GEOFENCE MAP CARD -->
+        <article class="Donemmynaija_card">
+          <div class="Donemmynaija_card_head">
+            <div>
+              <span class="Donemmynaija_kicker">Compound Location Verification</span>
+              <h2 class="Donemmynaija_card_title">1 Adoga Street, Awoyaya Bus Stop, Lekki, Lagos</h2>
+              <p id="Donemmynaija_geoDistanceText" class="Donemmynaija_card_meta">Detecting device location...</p>
+            </div>
+            <span id="Donemmynaija_geoStatusBadge" class="Donemmynaija_badge Donemmynaija_badge_neutral">Checking GPS</span>
+          </div>
+
+          <div id="Donemmynaija_mapCanvas" class="Donemmynaija_map"></div>
+
+          <div class="Donemmynaija_geo_controls">
+            <button id="Donemmynaija_detectGpsBtn" class="Donemmynaija_btn Donemmynaija_btn_secondary" type="button">
+              Refresh GPS Location
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- KPI SUMMARY STRIP -->
+      <section class="Donemmynaija_kpi_grid" aria-label="Staff Attendance Summary">
+        <article class="Donemmynaija_kpi_card">
+          <span class="Donemmynaija_kpi_label">Registered Staff</span>
+          <strong id="Donemmynaija_kpiTotalStaff" class="Donemmynaija_kpi_value">0</strong>
+        </article>
+        <article class="Donemmynaija_kpi_card">
+          <span class="Donemmynaija_kpi_label">Timed In (&le;7:30 AM)</span>
+          <strong id="Donemmynaija_kpiPresent" class="Donemmynaija_kpi_value">0</strong>
+        </article>
+        <article class="Donemmynaija_kpi_card">
+          <span class="Donemmynaija_kpi_label">Absent / After 7:30 AM</span>
+          <strong id="Donemmynaija_kpiAbsent" class="Donemmynaija_kpi_value">0</strong>
+        </article>
+        <article class="Donemmynaija_kpi_card">
+          <span class="Donemmynaija_kpi_label">Timed Out (&ge;3:00 PM)</span>
+          <strong id="Donemmynaija_kpiTimedOut" class="Donemmynaija_kpi_value">0</strong>
+        </article>
+      </section>
+
+      <!-- STAFF ATTENDANCE REGISTER TABLE -->
+      <section class="Donemmynaija_card" aria-label="Staff Attendance Register">
+        <div class="Donemmynaija_register_toolbar">
+          <div>
+            <h2 class="Donemmynaija_card_title">Staff &amp; Teachers Attendance Log</h2>
+            <p class="Donemmynaija_card_meta">1 Adoga Street, Awoyaya Bus Stop, Lekki, Lagos, Nigeria</p>
+          </div>
+
+          <div class="Donemmynaija_filter_row">
+            <select id="Donemmynaija_roleFilter" class="Donemmynaija_select">
+              <option value="ALL">All Staff Roles</option>
+              <option value="Early Years Teacher">Early Years Teacher</option>
+              <option value="Primary Teacher">Primary Teacher</option>
+              <option value="Secondary Teacher">Secondary Teacher</option>
+              <option value="Admin & Bursary">Admin &amp; Bursary</option>
+              <option value="Security & Facility">Security &amp; Facility</option>
+              <option value="Support & Kitchen">Support &amp; Kitchen</option>
+            </select>
+
+            <select id="Donemmynaija_statusFilter" class="Donemmynaija_select">
+              <option value="ALL">All Statuses</option>
+              <option value="On Time">On Time</option>
+              <option value="Grace Window">Grace Window</option>
+              <option value="Absent">Absent</option>
+              <option value="Timed Out">Timed Out</option>
+              <option value="Excused">Excused</option>
+            </select>
+
+            <input id="Donemmynaija_searchStaffInput" class="Donemmynaija_input" type="search" placeholder="Search staff name, phone, email..." />
+
+            <button id="Donemmynaija_exportBtn" class="Donemmynaija_btn Donemmynaija_btn_secondary" type="button">
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="Donemmynaija_table_wrap">
+          <table class="Donemmynaija_table">
+            <thead>
+              <tr>
+                <th>Staff Name</th>
+                <th>Role</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Time In</th>
+                <th>Time Out</th>
+                <th>Compound Location</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="Donemmynaija_attendanceTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- EXCUSE / LEAVE MODAL -->
+  <div id="Donemmynaija_excuseModal" class="Donemmynaija_modal_backdrop" hidden>
+    <div class="Donemmynaija_modal">
+      <div class="Donemmynaija_modal_head">
+        <h3>Submit Leave / Excuse</h3>
+        <button id="Donemmynaija_closeExcuseBtn" class="Donemmynaija_close_btn" type="button">&times;</button>
+      </div>
+      <form id="Donemmynaija_excuseForm" class="Donemmynaija_form_grid">
+        <div class="Donemmynaija_field Donemmynaija_full">
+          <label class="Donemmynaija_label" for="Donemmynaija_excuseReason">Reason</label>
+          <input id="Donemmynaija_excuseReason" class="Donemmynaija_input" type="text" required placeholder="Enter approved leave or absence reason" />
+        </div>
+        <div class="Donemmynaija_form_actions Donemmynaija_full">
+          <button class="Donemmynaija_btn Donemmynaija_btn_primary" type="submit">Save Excuse</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="Donemmynaija_footer">
+    <div class="Donemmynaija_footer_inner">
+      <p><strong>Divine Grace School</strong> &bull; 1 Adoga Street, Awoyaya Bus Stop, Lekki, Lagos, Nigeria</p>
+      <p class="Donemmynaija_credit">Developed by <strong>Donemmynaija Software Development</strong></p>
+    </div>
+  </footer>
+
+  <script src="Donemmynaija_attendance_data.js"></script>
+  <script src="Donemmynaija_attendance.js"></script>
+</body>
+</html>
